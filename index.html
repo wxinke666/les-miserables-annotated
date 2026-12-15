@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>悲惨世界 · 自译批注本</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238c2f2a'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='%23fff' font-family='serif'%3E悲%3C/text%3E%3C/svg%3E">
+<meta name="description" content="雨果《悲惨世界》全本自译，附约七千五百条注释、解读与伏笔提示。">
+<style>
+:root{
+  --bg:#f6f1e7; --paper:#fbf8f2; --ink:#2a2622; --muted:#7a7066; --line:#e3d9c8;
+  --accent:#8c2f2a; --a:#3d6b8c; --b:#8c2f2a; --c:#6b5a2e;
+  --a-bg:#eaf1f6; --b-bg:#f7ebe9; --c-bg:#f3efe0;
+  --serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","Noto Serif SC","STSong",serif;
+  --sans:-apple-system,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+  --fs:19px;
+}
+[data-theme=sepia]{--bg:#efe3cc;--paper:#f5ead5;--ink:#3b2f22;--line:#dccaa8;--a-bg:#e6e4d6;--b-bg:#efdcc8;--c-bg:#ece0c2}
+[data-theme=dark]{--bg:#16181b;--paper:#1d2024;--ink:#d9d4cb;--muted:#8d877e;--line:#30343a;--accent:#d27a6e;
+  --a:#8db4d2;--b:#d98b80;--c:#c9b37a;--a-bg:#1f2a33;--b-bg:#2e2220;--c-bg:#2a2719}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-text-size-adjust:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:10px 18px}
+.brand{font-family:var(--serif);font-weight:700;font-size:18px;letter-spacing:.08em;white-space:nowrap}
+.brand small{font-weight:400;color:var(--muted);letter-spacing:0;font-size:12px;margin-left:6px}
+.nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.nav a,.tbtn{padding:6px 10px;border-radius:8px;font-size:14px;color:var(--muted)}
+.nav a.on,.nav a:hover,.tbtn:hover{color:var(--ink);background:var(--paper)}
+#bar{position:absolute;left:0;bottom:-1px;height:2px;background:var(--accent);width:0;transition:width .15s}
+main{max-width:1180px;margin:0 auto;padding:26px 18px 80px}
+.hero{padding:40px 0 26px;text-align:center}
+.hero h1{font-family:var(--serif);font-size:clamp(34px,6vw,58px);margin:0;letter-spacing:.12em}
+.hero p{color:var(--muted);margin:12px auto 0;max-width:34em;line-height:1.8}
+.stats{display:flex;justify-content:center;gap:28px;margin:24px 0 6px;flex-wrap:wrap}
+.stats div{text-align:center}.stats b{display:block;font-family:var(--serif);font-size:26px}
+.stats span{font-size:12px;color:var(--muted)}
+.cta{display:flex;gap:10px;justify-content:center;margin-top:22px;flex-wrap:wrap}
+.btn{padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-size:15px}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:30px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h3{font-family:var(--serif);margin:0 0 4px;font-size:19px}
+.card .k{font-size:12px;color:var(--muted)}
+.meter{height:5px;background:var(--line);border-radius:9px;margin-top:12px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--accent)}
+.sec{margin-top:38px}.sec h2{font-family:var(--serif);font-size:21px;margin:0 0 12px}
+.daily{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.daily q{font-family:var(--serif);display:block;line-height:1.9;font-size:17px;quotes:none}
+.daily .src{font-size:13px;color:var(--muted);margin-top:10px}
+/* toc */
+.toc details{background:var(--paper);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+.toc summary{padding:14px 18px;cursor:pointer;font-family:var(--serif);font-size:18px;list-style:none;display:flex;gap:10px;align-items:baseline}
+.toc summary::-webkit-details-marker{display:none}
+.toc summary .k{font-family:var(--sans);font-size:12px;color:var(--muted);margin-left:auto}
+.toc .bk{padding:4px 18px 12px}
+.toc .bk h4{margin:12px 0 6px;font-size:14px;color:var(--muted);font-weight:500}
+.toc ol{list-style:none;margin:0;padding:0;columns:2 320px;column-gap:24px}
+.toc li{break-inside:avoid}
+.toc li a{display:flex;gap:8px;padding:6px 6px;border-radius:6px;font-size:15px;line-height:1.5}
+.toc li a:hover{background:var(--bg)}
+.toc li a .d{width:7px;height:7px;border-radius:50%;margin-top:.6em;flex:none;border:1px solid var(--muted)}
+.toc li a.read .d{background:var(--accent);border-color:var(--accent)}
+.filter{width:100%;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:15px;margin-bottom:14px}
+/* reader */
+.rd-head{text-align:center;margin:10px 0 34px}
+.rd-head .pt{font-size:13px;color:var(--muted);letter-spacing:.05em}
+.rd-head h1{font-family:var(--serif);font-size:clamp(24px,3.4vw,34px);margin:10px 0 0;line-height:1.4}
+.tools{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.chip{font-size:13px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:var(--paper)}
+.chip.on.a{color:var(--a);border-color:var(--a)}.chip.on.b{color:var(--b);border-color:var(--b)}.chip.on.c{color:var(--c);border-color:var(--c)}
+.seg{display:grid;grid-template-columns:minmax(0,40em) minmax(0,1fr);gap:34px;margin:0 auto}
+.seg .t{font-family:var(--serif);font-size:var(--fs);line-height:2;margin:0 0 1em;text-align:justify;white-space:pre-line}
+.seg .ns{font-size:13.5px;line-height:1.7;padding-top:.35em}
+.note{border-left:3px solid var(--line);padding:2px 0 2px 10px;margin:0 0 12px;color:var(--ink)}
+.note .h{font-weight:600;margin-right:6px}
+.note .kd{font-size:11px;padding:1px 6px;border-radius:5px;margin-right:6px;vertical-align:1px}
+.note.a{border-color:var(--a)}.note.a .kd{background:var(--a-bg);color:var(--a)}
+.note.b{border-color:var(--b)}.note.b .kd{background:var(--b-bg);color:var(--b)}
+.note.c{border-color:var(--c)}.note.c .kd{background:var(--c-bg);color:var(--c)}
+.note .star{float:right;color:var(--muted);font-size:15px;line-height:1;padding:0 2px}
+.note .star.on{color:#c9962b}
+.mk{display:none}
+.hide-a .note.a,.hide-b .note.b,.hide-c .note.c{display:none}
+.seg.hit .t{background:color-mix(in srgb,var(--accent) 12%,transparent);border-radius:6px}
+.pager{display:flex;justify-content:space-between;gap:12px;margin:46px auto 0;max-width:62em}
+.pager a{flex:1;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px}
+.pager a small{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}
+.pager a.nx{text-align:right}
+@media (max-width:900px){
+  .seg{grid-template-columns:1fr;gap:0}
+  .seg .ns{display:none;padding:0 0 14px}
+  .seg.open .ns{display:block}
+  .mk{display:inline-block;font-family:var(--sans);font-size:11px;line-height:1;padding:3px 6px;margin-left:4px;border-radius:9px;
+      background:var(--b-bg);color:var(--b);vertical-align:3px;cursor:pointer}
+  .nav a{padding:6px 7px}
+  .brand small{display:none}
+}
+/* lists */
+table.gl{width:100%;border-collapse:collapse;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15px}
+.gl td{padding:10px 14px;border-bottom:1px solid var(--line)}.gl td:first-child{color:var(--muted);width:45%}
+.res{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px;display:block}
+.res .w{font-size:12px;color:var(--muted);margin-bottom:6px}
+.res p{margin:0;font-family:var(--serif);line-height:1.8}
+.res mark{background:color-mix(in srgb,var(--accent) 22%,transparent);color:inherit;border-radius:3px}
+.empty{color:var(--muted);text-align:center;padding:40px 0}
+.foot{color:var(--muted);font-size:12px;text-align:center;margin-top:60px;line-height:1.8}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="#/">悲惨世界<small>自译批注本</small></a>
+  <nav class="nav">
+    <a href="#/toc" data-v="toc">目录</a>
+    <a href="#/search" data-v="search">搜索</a>
+    <a href="#/people" data-v="people">译名</a>
+    <a href="#/me" data-v="me">我的</a>
+    <button class="tbtn" id="theme" title="切换主题">◐</button>
+  </nav>
+  <div id="bar"></div>
+</div></header>
+<main id="app"></main>
+<script src="data/toc.js"></script>
+<script>
+(() => {
+const $ = (s, el = document) => el.querySelector(s);
+const app = $('#app');
+const KIND = { a: '注释', b: '解读', c: '伏笔' };
+const ROMAN = ['', '一', '二', '三', '四', '五'];
+const store = {
+  get(k, d) { try { return JSON.parse(localStorage.getItem('lm.' + k)) ?? d; } catch { return d; } },
+  set(k, v) { localStorage.setItem('lm.' + k, JSON.stringify(v)); }
+};
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const byId = Object.fromEntries(TOC.map((c, i) => [c.id, i]));
+const partName = p => `第${ROMAN[p]}部 ${META.parts[p]}`;
+
+/* ---------- settings ---------- */
+const themes = ['', 'sepia', 'dark'];
+function applyTheme() { document.documentElement.dataset.theme = store.get('theme', ''); }
+$('#theme').onclick = () => { const t = store.get('theme', ''); store.set('theme', themes[(themes.indexOf(t) + 1) % 3]); applyTheme(); };
+applyTheme();
+document.documentElement.style.setProperty('--fs', store.get('fs', 19) + 'px');
+
+/* ---------- loading chapters (JSONP so file:// works) ---------- */
+const cache = {}, waiters = {};
+window.__ch = (id, data) => { cache[id] = data; (waiters[id] || []).forEach(f => f(data)); delete waiters[id]; };
+function loadCh(id) {
+  if (cache[id]) return Promise.resolve(cache[id]);
+  return new Promise((res, rej) => {
+    (waiters[id] = waiters[id] || []).push(res);
+    if (waiters[id].length > 1) return;
+    const s = document.createElement('script');
+    s.src = 'ch/' + id + '.js'; s.onerror = () => rej(new Error('load ' + id));
+    document.head.appendChild(s);
+  });
+}
+let searchData = null, searchWait = null;
+window.__search = d => { searchData = d; searchWait && searchWait(d); };
+function loadSearch() {
+  if (searchData) return Promise.resolve(searchData);
+  return new Promise(res => {
+    searchWait = res;
+    if (!$('#searchjs')) { const s = document.createElement('script'); s.id = 'searchjs'; s.src = 'data/search.js'; document.head.appendChild(s); }
+  });
+}
+
+/* ---------- progress ---------- */
+const readSet = () => new Set(store.get('read', []));
+function markRead(id) { const r = readSet(); if (!r.has(id)) { r.add(id); store.set('read', [...r]); } }
+
+/* ---------- router ---------- */
+let cleanup = null;
+function route() {
+  cleanup && cleanup(); cleanup = null;
+  $('#bar').style.width = '0';
+  const h = location.hash.slice(2);
+  const [view, arg] = h.split('?')[0].split('/');
+  document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('on', a.dataset.v === view));
+  if (view === 'c' && arg) return reader(arg.split('?')[0], new URLSearchParams(h.split('?')[1] || ''));
+  if (view === 'toc') return toc();
+  if (view === 'search') return search(decodeURIComponent((h.split('?q=')[1] || '')));
+  if (view === 'people') return people();
+  if (view === 'me') return me();
+  home();
+}
+window.addEventListener('hashchange', route);
+
+/* ---------- home ---------- */
+function home() {
+  document.title = '悲惨世界 · 自译批注本';
+  const r = readSet(), last = store.get('last', null);
+  const words = '约 51 万法文词';
+  app.innerHTML = `
+  <section class="hero">
+    <h1>悲惨世界</h1>
+    <p>维克多·雨果，一八六二年。据法文原著逐章自译，每段旁附注释、解读与伏笔提示，帮你读懂人物、历史与雨果的笔法。</p>
+    <div class="stats">
+      <div><b>5</b><span>部</span></div><div><b>48</b><span>卷</span></div>
+      <div><b>${META.chapters}</b><span>章</span></div><div><b>${META.notes.toLocaleString()}</b><span>条批注</span></div>
+      <div><b>${r.size}</b><span>章已读</span></div>
+    </div>
+    <div class="cta">
+      ${last && byId[last.id] != null ? `<a class="btn pri" href="#/c/${last.id}">继续阅读 · ${esc(TOC[byId[last.id]].title)}</a>` : `<a class="btn pri" href="#/c/${TOC[0].id}">从第一章开始</a>`}
+      <a class="btn" href="#/toc">打开目录</a>
+    </div>
+  </section>
+  <div class="grid">${[1,2,3,4,5].map(p => {
+    const cs = TOC.filter(c => c.p === p), done = cs.filter(c => r.has(c.id)).length;
+    return `<a class="card" href="#/toc?p=${p}"><div class="k">第${ROMAN[p]}部 · ${cs.length} 章</div><h3>${esc(META.parts[p])}</h3>
+      <div class="meter"><i style="width:${(done / cs.length * 100).toFixed(1)}%"></i></div>
+      <div class="k" style="margin-top:6px">已读 ${done} / ${cs.length}</div></a>`;
+  }).join('')}</div>
+  <section class="sec"><h2>今日一注</h2><div class="daily" id="daily"><span class="k">载入中…</span></div></section>
+  <p class="foot">译文与批注均为本书自译自撰；法文底本来自公有领域。<br>阅读进度和收藏只保存在你自己的浏览器里。</p>`;
+  // only draw from what the reader has already reached, so the daily note never spoils
+  const reach = Math.max(last && byId[last.id] != null ? byId[last.id] : 0,
+    ...[...r].map(id => byId[id] ?? 0), 5);
+  const day = Math.floor(Date.now() / 864e5), c = TOC[day % (reach + 1)];
+  loadCh(c.id).then(b => {
+    const all = []; b.segs.forEach((s, i) => (s.n || []).forEach(n => all.push([i, n])));
+    if (!all.length) return;
+    const [i, n] = all[day % all.length], el = $('#daily'); if (!el) return;
+    el.innerHTML = `<q>【${esc(n[1])}】${esc(n[2])}</q><div class="src">${KIND[n[0]]} · ${esc(b.part)} · <a href="#/c/${c.id}?s=${i}" style="color:var(--accent)">${esc(b.chapter)} →</a></div>`;
+  });
+}
+
+/* ---------- toc ---------- */
+function toc() {
+  document.title = '目录 · 悲惨世界';
+  const r = readSet(), openP = +(new URLSearchParams(location.hash.split('?')[1] || '').get('p') || 0);
+  let html = `<input class="filter" id="flt" placeholder="筛选章名，比如：沙威、街垒、主教" autocomplete="off"><div class="toc">`;
+  for (const p of [1, 2, 3, 4, 5]) {
+    const cs = TOC.filter(c => c.p === p);
+    html += `<details ${!openP || openP === p ? 'open' : ''} data-p="${p}"><summary>${esc(partName(p))}<span class="k">${cs.filter(c => r.has(c.id)).length} / ${cs.length}</span></summary><div class="bk">`;
+    const books = [...new Set(cs.map(c => c.b))];
+    for (const b of books) {
+      const bc = cs.filter(c => c.b === b);
+      html += `<h4>${esc(bc[0].book)}</h4><ol>` + bc.map(c =>
+        `<li data-t="${esc(c.title + ' ' + c.book)}"><a href="#/c/${c.id}" class="${r.has(c.id) ? 'read' : ''}"><span class="d"></span><span>${esc(c.title)}</span></a></li>`).join('') + `</ol>`;
+    }
+    html += `</div></details>`;
+  }
+  app.innerHTML = html + `</div>`;
+  $('#flt').oninput = e => {
+    const q = e.target.value.trim();
+    app.querySelectorAll('.toc li').forEach(li => li.style.display = !q || li.dataset.t.includes(q) ? '' : 'none');
+    if (q) app.querySelectorAll('.toc details').forEach(d => d.open = true);
+  };
+  if (openP) setTimeout(() => app.querySelector(`details[data-p="${openP}"]`)?.scrollIntoView({ block: 'start' }), 0);
+}
+
+/* ---------- reader ---------- */
+async function reader(id, qs) {
+  const idx = byId[id];
+  if (idx == null) { app.innerHTML = '<p class="empty">找不到这一章。</p>'; return; }
+  app.innerHTML = '<p class="empty">载入中…</p>';
+  let b;
+  try { b = await loadCh(id); } catch { app.innerHTML = '<p class="empty">这一章载入失败，请刷新重试。</p>'; return; }
+  if (location.hash.slice(2).split('/')[1]?.split('?')[0] !== id) return;
+  document.title = b.chapter.replace('　', ' ') + ' · 悲惨世界';
+  const stars = new Set(store.get('stars', []));
+  const hidden = store.get('hidden', []);
+  const prev = TOC[idx - 1], next = TOC[idx + 1];
+  app.className = hidden.map(k => 'hide-' + k).join(' ');
+  app.innerHTML = `
+  <div class="rd-head">
+    <div class="pt">${esc(b.part)}</div>
+    <h1>${esc(b.chapter)}</h1>
+    <div class="tools">
+      ${['a', 'b', 'c'].map(k => `<button class="chip ${k} ${hidden.includes(k) ? '' : 'on'}" data-k="${k}">${KIND[k]}</button>`).join('')}
+      <button class="chip" data-fs="-1">A−</button><button class="chip" data-fs="1">A＋</button>
+    </div>
+  </div>
+  <article>${b.segs.map((s, i) => {
+    const ns = s.n || [];
+    return `<div class="seg" id="s${i}"><p class="t">${esc(s.t)}${ns.length ? `<span class="mk" data-i="${i}">${ns.length}</span>` : ''}</p>
+      <div class="ns">${ns.map((n, j) => {
+        const key = `${id}:${i}:${j}`;
+        return `<div class="note ${n[0]}"><button class="star ${stars.has(key) ? 'on' : ''}" data-key="${key}" title="收藏">★</button><span class="kd">${KIND[n[0]] || ''}</span><span class="h">${esc(n[1])}</span>${esc(n[2])}</div>`;
+      }).join('')}</div></div>`;
+  }).join('')}</article>
+  <nav class="pager">
+    ${prev ? `<a href="#/c/${prev.id}"><small>← 上一章</small>${esc(prev.title)}</a>` : '<span style="flex:1"></span>'}
+    ${next ? `<a class="nx" href="#/c/${next.id}"><small>下一章 →</small>${esc(next.title)}</a>` : `<a class="nx" href="#/me"><small>全书完</small>看看我的阅读记录</a>`}
+  </nav>`;
+  app.onclick = e => {
+    const mk = e.target.closest('.mk'); if (mk) { $('#s' + mk.dataset.i).classList.toggle('open'); return; }
+    const ch = e.target.closest('.chip[data-k]');
+    if (ch) { const k = ch.dataset.k, h = new Set(store.get('hidden', [])); h.has(k) ? h.delete(k) : h.add(k); store.set('hidden', [...h]);
+      ch.classList.toggle('on'); app.classList.toggle('hide-' + k); return; }
+    const fz = e.target.closest('.chip[data-fs]');
+    if (fz) { const v = Math.min(26, Math.max(15, store.get('fs', 19) + +fz.dataset.fs)); store.set('fs', v); document.documentElement.style.setProperty('--fs', v + 'px'); return; }
+    const st = e.target.closest('.star');
+    if (st) { const s = new Set(store.get('stars', [])); const k = st.dataset.key; s.has(k) ? s.delete(k) : s.add(k); store.set('stars', [...s]); st.classList.toggle('on'); }
+  };
+  // restore or jump
+  const last = store.get('last', null);
+  const target = qs.get('s') != null ? +qs.get('s') : (last && last.id === id ? last.s : 0);
+  if (qs.get('s') != null) $('#s' + target)?.classList.add('hit', 'open');
+  requestAnimationFrame(() => target ? $('#s' + target)?.scrollIntoView({ block: 'center' }) : window.scrollTo(0, 0));
+  let t = 0;
+  const onScroll = () => {
+    const h = document.documentElement, max = h.scrollHeight - innerHeight;
+    const pct = max > 0 ? h.scrollTop / max : 1;
+    $('#bar').style.width = (pct * 100).toFixed(1) + '%';
+    if (pct > 0.9) markRead(id);
+    clearTimeout(t); t = setTimeout(() => {
+      let s = 0; for (let i = 0; i < b.segs.length; i++) { const el = $('#s' + i); if (el && el.getBoundingClientRect().top > innerHeight * 0.3) break; s = i; }
+      store.set('last', { id, s });
+    }, 300);
+  };
+  const onKey = e => {
+    if (e.target.tagName === 'INPUT') return;
+    if (e.key === 'ArrowLeft' && prev) location.hash = '#/c/' + prev.id;
+    if (e.key === 'ArrowRight' && next) location.hash = '#/c/' + next.id;
+  };
+  addEventListener('scroll', onScroll, { passive: true }); addEventListener('keydown', onKey);
+  store.set('last', { id, s: target });
+  onScroll();
+  cleanup = () => { removeEventListener('scroll', onScroll); removeEventListener('keydown', onKey); app.onclick = null; app.className = ''; };
+}
+
+/* ---------- search ---------- */
+function search(q) {
+  document.title = '搜索 · 悲惨世界';
+  app.innerHTML = `<input class="filter" id="q" placeholder="全书搜索正文，比如：银烛台、街垒、一万法郎" value="${esc(q)}" autocomplete="off"><div id="rs"></div>`;
+  const input = $('#q'), rs = $('#rs');
+  input.focus();
+  const run = async () => {
+    const v = input.value.trim();
+    history.replaceState(null, '', '#/search?q=' + encodeURIComponent(v));
+    if (v.length < 2) { rs.innerHTML = '<p class="empty">输入至少两个字。第一次搜索会下载全书文字（约 4MB）。</p>'; return; }
+    rs.innerHTML = '<p class="empty">搜索中…</p>';
+    const data = await loadSearch(), hits = [];
+    for (const row of data) { const k = row[2].indexOf(v); if (k >= 0) { hits.push([row, k]); if (hits.length >= 200) break; } }
+    if (input.value.trim() !== v) return;
+    rs.innerHTML = hits.length ? `<p class="k" style="color:var(--muted);font-size:13px">${hits.length >= 200 ? '前 200 处' : hits.length + ' 处'}</p>` + hits.map(([[id, i, t], k]) => {
+      const c = TOC[byId[id]], a = Math.max(0, k - 40);
+      return `<a class="res" href="#/c/${id}?s=${i}"><div class="w">${esc(partName(c.p))} · ${esc(c.book)} · ${esc(c.title)}</div>
+        <p>${a ? '…' : ''}${esc(t.slice(a, k))}<mark>${esc(v)}</mark>${esc(t.slice(k + v.length, k + v.length + 60))}…</p></a>`;
+    }).join('') : '<p class="empty">没有找到。</p>';
+  };
+  let tm; input.oninput = () => { clearTimeout(tm); tm = setTimeout(run, 250); };
+  run();
+}
+
+/* ---------- people ---------- */
+function people() {
+  document.title = '人物与译名 · 悲惨世界';
+  app.innerHTML = `<h2 style="font-family:var(--serif)">人物与译名</h2>
+  <p style="color:var(--muted);font-size:14px;line-height:1.8">全书统一使用的人名、地名和术语。点任意一行，可以全书搜索它出现的地方。</p>
+  <input class="filter" id="pf" placeholder="筛选，比如 Javert 或 沙威" autocomplete="off">
+  <table class="gl"><tbody>${GLOSSARY.map(([fr, zh]) => `<tr data-q="${esc(zh.split(/[ /（]/)[0])}" style="cursor:pointer"><td>${esc(fr)}</td><td>${esc(zh)}</td></tr>`).join('')}</tbody></table>`;
+  $('#pf').oninput = e => { const v = e.target.value.trim().toLowerCase();
+    app.querySelectorAll('.gl tr').forEach(tr => tr.style.display = !v || tr.textContent.toLowerCase().includes(v) ? '' : 'none'); };
+  app.querySelector('.gl').onclick = e => { const tr = e.target.closest('tr'); if (tr) location.hash = '#/search?q=' + encodeURIComponent(tr.dataset.q); };
+}
+
+/* ---------- me ---------- */
+async function me() {
+  document.title = '我的阅读 · 悲惨世界';
+  const r = readSet(), stars = store.get('stars', []);
+  const pct = (r.size / TOC.length * 100).toFixed(1);
+  app.innerHTML = `<h2 style="font-family:var(--serif)">我的阅读</h2>
+  <div class="card"><div class="k">全书进度</div><h3>${r.size} / ${TOC.length} 章 · ${pct}%</h3><div class="meter"><i style="width:${pct}%"></i></div></div>
+  <div class="grid" style="margin-top:14px">${[1,2,3,4,5].map(p => { const cs = TOC.filter(c => c.p === p), d = cs.filter(c => r.has(c.id)).length;
+    return `<a class="card" href="#/toc?p=${p}"><div class="k">第${ROMAN[p]}部</div><h3>${esc(META.parts[p])}</h3><div class="meter"><i style="width:${d / cs.length * 100}%"></i></div><div class="k" style="margin-top:6px">${d} / ${cs.length}</div></a>`; }).join('')}</div>
+  <section class="sec"><h2>收藏的批注（${stars.length}）</h2><div id="st">${stars.length ? '<p class="empty">载入中…</p>' : '<p class="empty">读的时候点批注右上角的 ★，就会收藏到这里。</p>'}</div></section>
+  <section class="sec" style="text-align:center"><button class="btn" id="reset">清空阅读记录</button></section>`;
+  $('#reset').onclick = () => { if (confirm('清空已读章节、阅读位置和收藏？')) { ['read', 'last', 'stars'].forEach(k => localStorage.removeItem('lm.' + k)); me(); } };
+  if (!stars.length) return;
+  const items = [];
+  for (const key of stars) {
+    const [id, i, j] = key.split(':'); if (byId[id] == null) continue;
+    try { const b = await loadCh(id); const n = b.segs[+i]?.n?.[+j]; if (n) items.push([id, i, n, b]); } catch {}
+  }
+  const el = $('#st'); if (!el) return;
+  el.innerHTML = items.map(([id, i, n, b]) => `<a class="res" href="#/c/${id}?s=${i}"><div class="w">${KIND[n[0]]} · ${esc(b.chapter)}</div><p><b>${esc(n[1])}</b>　${esc(n[2])}</p></a>`).join('');
+}
+
+route();
+})();
+</script>
+</body>
+</html>
