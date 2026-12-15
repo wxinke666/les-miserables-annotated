@@ -85,6 +85,21 @@ main{max-width:1180px;margin:0 auto;padding:26px 18px 80px}
 .note .star.on{color:#c9962b}
 .mk{display:none}
 .hide-a .note.a,.hide-b .note.b,.hide-c .note.c{display:none}
+/* floating notes (default) */
+.hl{border-bottom:1.5px dotted var(--a);cursor:help;border-radius:2px;transition:background .12s}
+.hl.b{border-color:var(--b)}.hl.c{border-color:var(--c)}
+.hl.a:hover,.hl.a.act{background:var(--a-bg)}.hl.b:hover,.hl.b.act{background:var(--b-bg)}.hl.c:hover,.hl.c.act{background:var(--c-bg)}
+.nb{font-family:var(--sans);font-size:11px;line-height:1;padding:3px 5px;border-radius:6px;margin-left:3px;vertical-align:3px;cursor:help;white-space:nowrap}
+.nb.a{background:var(--a-bg);color:var(--a)}.nb.b{background:var(--b-bg);color:var(--b)}.nb.c{background:var(--c-bg);color:var(--c)}
+.hide-a .hl.a,.hide-b .hl.b,.hide-c .hl.c{border-bottom:0;cursor:auto;background:none!important;pointer-events:none}
+.hide-a .nb.a,.hide-b .nb.b,.hide-c .nb.c{display:none}
+#app:not(.side) .seg{grid-template-columns:minmax(0,40em);justify-content:center}
+#app:not(.side) .seg .ns,#app:not(.side) .mk{display:none!important}
+#app.side .hl{border-bottom:0;cursor:auto;background:none!important}
+#app.side .nb{display:none}
+#pop{position:absolute;z-index:30;width:min(380px,calc(100vw - 24px));background:var(--paper);border:1px solid var(--line);border-radius:12px;
+  box-shadow:0 12px 32px rgba(0,0,0,.16);padding:12px 14px 4px;font-size:14px;line-height:1.75;display:none}
+#pop .note{margin:0 0 10px}
 .seg.hit .t{background:color-mix(in srgb,var(--accent) 12%,transparent);border-radius:6px}
 .pager{display:flex;justify-content:space-between;gap:12px;margin:46px auto 0;max-width:62em}
 .pager a{flex:1;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px}
@@ -254,6 +269,22 @@ function toc() {
 }
 
 /* ---------- reader ---------- */
+// underline the phrase each note is about; notes without a matching phrase get a small tag at the end
+const KS = { a: '注', b: '解', c: '伏' };
+function marked(t, ns, i) {
+  const marks = [], loose = [];
+  ns.forEach((n, j) => {
+    const h = String(n[1]).replace(/^(伏笔回收|伏笔|回收)[:：]\s*/, '').replace(/^[「『“"《]+|[」』”"》]+$/g, '').trim();
+    let k = h.length >= 2 ? t.indexOf(h) : -1;
+    while (k >= 0 && marks.some(m => k < m.e && k + h.length > m.s)) k = t.indexOf(h, k + 1);
+    if (k >= 0) marks.push({ s: k, e: k + h.length, j, kd: n[0] }); else loose.push([j, n[0]]);
+  });
+  marks.sort((x, y) => x.s - y.s);
+  let out = '', pos = 0;
+  for (const m of marks) { out += esc(t.slice(pos, m.s)) + `<span class="hl ${m.kd}" data-i="${i}" data-j="${m.j}">${esc(t.slice(m.s, m.e))}</span>`; pos = m.e; }
+  out += esc(t.slice(pos));
+  return out + loose.map(([j, kd]) => `<span class="nb ${kd}" data-i="${i}" data-j="${j}">${KS[kd] || '注'}</span>`).join('');
+}
 async function reader(id, qs) {
   const idx = byId[id];
   if (idx == null) { app.innerHTML = '<p class="empty">找不到这一章。</p>'; return; }
@@ -265,19 +296,19 @@ async function reader(id, qs) {
   const stars = new Set(store.get('stars', []));
   const hidden = store.get('hidden', []);
   const prev = TOC[idx - 1], next = TOC[idx + 1];
-  app.className = hidden.map(k => 'hide-' + k).join(' ');
+  app.className = hidden.map(k => 'hide-' + k).join(' ') + (store.get('side', false) ? ' side' : '');
   app.innerHTML = `
   <div class="rd-head">
     <div class="pt">${esc(b.part)}</div>
     <h1>${esc(b.chapter)}</h1>
     <div class="tools">
       ${['a', 'b', 'c'].map(k => `<button class="chip ${k} ${hidden.includes(k) ? '' : 'on'}" data-k="${k}">${KIND[k]}</button>`).join('')}
-      <button class="chip" data-fs="-1">A−</button><button class="chip" data-fs="1">A＋</button>
+      <button class="chip ${store.get('side', false) ? 'on' : ''}" data-side="1" title="批注放在右侧一栏">侧栏</button><button class="chip" data-fs="-1">A−</button><button class="chip" data-fs="1">A＋</button>
     </div>
   </div>
   <article>${b.segs.map((s, i) => {
     const ns = s.n || [];
-    return `<div class="seg" id="s${i}"><p class="t">${esc(s.t)}${ns.length ? `<span class="mk" data-i="${i}">${ns.length}</span>` : ''}</p>
+    return `<div class="seg" id="s${i}"><p class="t">${marked(s.t, ns, i)}${ns.length ? `<span class="mk" data-i="${i}">${ns.length}</span>` : ''}</p>
       <div class="ns">${ns.map((n, j) => {
         const key = `${id}:${i}:${j}`;
         return `<div class="note ${n[0]}"><button class="star ${stars.has(key) ? 'on' : ''}" data-key="${key}" title="收藏">★</button><span class="kd">${KIND[n[0]] || ''}</span><span class="h">${esc(n[1])}</span>${esc(n[2])}</div>`;
@@ -287,7 +318,35 @@ async function reader(id, qs) {
     ${prev ? `<a href="#/c/${prev.id}"><small>← 上一章</small>${esc(prev.title)}</a>` : '<span style="flex:1"></span>'}
     ${next ? `<a class="nx" href="#/c/${next.id}"><small>下一章 →</small>${esc(next.title)}</a>` : `<a class="nx" href="#/me"><small>全书完</small>看看我的阅读记录</a>`}
   </nav>`;
+  const noteHTML = (i, j) => { const n = b.segs[i].n[j], key = `${id}:${i}:${j}`;
+    return `<div class="note ${n[0]}"><button class="star ${store.get('stars', []).includes(key) ? 'on' : ''}" data-key="${key}" title="收藏">★</button><span class="kd">${KIND[n[0]] || ''}</span><span class="h">${esc(n[1])}</span>${esc(n[2])}</div>`; };
+  let pop = $('#pop'); if (!pop) { pop = document.createElement('div'); pop.id = 'pop'; document.body.appendChild(pop); }
+  let hideT = 0, cur = null;
+  const hide = () => { pop.style.display = 'none'; cur && cur.classList.remove('act'); cur = null; };
+  const show = el => {
+    if (cur === el) return; hide(); cur = el; el.classList.add('act');
+    pop.innerHTML = el.dataset.j.split(',').map(j => noteHTML(+el.dataset.i, +j)).join('');
+    pop.style.display = 'block';
+    const r = el.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
+    const left = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), innerWidth - w - 8);
+    const below = r.bottom + h + 16 < innerHeight || r.top < h + 16;
+    pop.style.left = left + scrollX + 'px';
+    pop.style.top = (below ? r.bottom + 8 : r.top - h - 8) + scrollY + 'px';
+  };
+  const isSide = () => app.classList.contains('side');
+  // mouse only: touch taps are handled by the click handler below
+  const onOver = e => { if (e.pointerType !== 'mouse') return; const el = e.target.closest('.hl,.nb'); if (el && !isSide()) { clearTimeout(hideT); show(el); } };
+  const onOut = e => { if (e.pointerType !== 'mouse') return; if (e.target.closest('.hl,.nb')) { clearTimeout(hideT); hideT = setTimeout(hide, 220); } };
+  app.addEventListener('pointerover', onOver); app.addEventListener('pointerout', onOut);
+  pop.onpointerenter = e => { if (e.pointerType === 'mouse') clearTimeout(hideT); };
+  pop.onpointerleave = e => { if (e.pointerType === 'mouse') hideT = setTimeout(hide, 220); };
+  pop.onclick = e => { const st = e.target.closest('.star'); if (st) { const s = new Set(store.get('stars', [])); const k = st.dataset.key; s.has(k) ? s.delete(k) : s.add(k); store.set('stars', [...s]); st.classList.toggle('on'); } };
+  const onDocClick = e => { if (!e.target.closest('#pop,.hl,.nb')) hide(); };
+  document.addEventListener('click', onDocClick);
   app.onclick = e => {
+    const hn = e.target.closest('.hl,.nb'); if (hn && !isSide()) { cur === hn ? hide() : (clearTimeout(hideT), show(hn)); return; }
+    const sd = e.target.closest('.chip[data-side]');
+    if (sd) { const v = !store.get('side', false); store.set('side', v); app.classList.toggle('side', v); sd.classList.toggle('on', v); hide(); return; }
     const mk = e.target.closest('.mk'); if (mk) { $('#s' + mk.dataset.i).classList.toggle('open'); return; }
     const ch = e.target.closest('.chip[data-k]');
     if (ch) { const k = ch.dataset.k, h = new Set(store.get('hidden', [])); h.has(k) ? h.delete(k) : h.add(k); store.set('hidden', [...h]);
@@ -321,7 +380,8 @@ async function reader(id, qs) {
   addEventListener('scroll', onScroll, { passive: true }); addEventListener('keydown', onKey);
   store.set('last', { id, s: target });
   onScroll();
-  cleanup = () => { removeEventListener('scroll', onScroll); removeEventListener('keydown', onKey); app.onclick = null; app.className = ''; };
+  cleanup = () => { removeEventListener('scroll', onScroll); removeEventListener('keydown', onKey); app.onclick = null; app.className = '';
+    app.removeEventListener('pointerover', onOver); app.removeEventListener('pointerout', onOut); document.removeEventListener('click', onDocClick); hide(); };
 }
 
 /* ---------- search ---------- */
